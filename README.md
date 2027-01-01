@@ -92,6 +92,16 @@ Every removal is reported in the threat log channel, with the member, the reason
 - **🕰️ Older link removed:** the link passed its first check but is now on a phishing list. Someone may have opened it, so a short warning in the channel is a good idea.
 - **❗ or "act now":** the bot could not do something, usually because of a missing permission or a role above its own. Please do it yourself.
 
+### 🚨 Red alert
+
+This report means that someone advertised child abuse material, or that several accounts advertised the same Telegram channel. The post is already gone and the account is timed out. The report does not show the post, and you do not need to look for it.
+
+1. **Do not open, save, screenshot or forward anything,** not even as proof.
+2. **Report the account.** Send the IDs from the report to [Discord](https://dis.gd/request) and to [report.cybertip.org](https://report.cybertip.org) or your local police. In India: [cybercrime.gov.in](https://cybercrime.gov.in).
+3. **Press a button.** **Ban** removes the account. **Mistake: end the timeout** is for a wrong alarm. The account may have been stolen, so its owner may be a victim too.
+
+If the report says **Not done**, the bot needs your help, for example because the account belongs to your staff.
+
 ---
 
 ## For server owners
@@ -103,7 +113,7 @@ Every removal is reported in the threat log channel, with the member, the reason
 3. **Run `/setup`.** Choose the channels, turn modules on or off, then press **Save & Apply**.
 4. **Test it.** Post `https://example.com`. It should come back with a 🛡️ or ℹ️ line, or stay as it is.
 
-Links and files are checked as soon as the bot joins. Anti-raid, anti-nuke, anti-spam and the logs start after you save `/setup` once.
+Links and files are checked and Red alert works as soon as the bot joins. Anti-raid, anti-nuke, anti-spam and the logs start after you save `/setup` once.
 
 ### Hold or Live?
 
@@ -124,6 +134,8 @@ Some messages are always checked in place, because they could not be restored ex
 | Anti-Raid | Locks the text channels when many suspicious accounts join, and kicks accounts younger than 7 days | `/antiraid enable`, `disable`, `unlock` |
 | Anti-Nuke | Someone who deletes channels or bans members in bulk loses their roles and gets a timeout. Unknown bots are kicked | `/antinuke enable`, `disable` |
 | Anti-Spam | Deletes spam and warns three times, then gives timeouts | `/antispam enable`, `disable`, `ignore` |
+| Red alert | Removes adverts for child abuse material and times out the account. Always on. `enable` also blocks these posts and Telegram links before anyone sees them | `/redalert enable`, `disable`, `status` |
+| Bots and webhooks | Removes known scam links that other bots and webhooks post. Always on. Deletes a webhook that keeps posting them | |
 | Honeypot | A channel only spam bots write in. Whoever posts there is removed and their messages of the last week are deleted | `/setup`, `/honeypot deploy` |
 | AFK | Answers for members who are away | `/afk_feature enable`, `disable` |
 
@@ -145,6 +157,8 @@ Telegram links (`t.me`) are blocked by default, because scammers use them a lot.
 ### Permissions
 
 The bot works without Administrator. It needs: View Channels, Send Messages, Send Messages in Threads, Embed Links, Attach Files, Read Message History, Manage Messages, Manage Webhooks, Kick Members, Ban Members, Timeout Members, Manage Channels, Manage Roles, and **View Audit Log**. Without View Audit Log, anti-nuke cannot see anything.
+
+`/redalert enable` also needs **Manage Server**. It is optional: without it, these posts are removed right after they appear instead of before.
 
 ---
 
