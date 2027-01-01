@@ -62,7 +62,6 @@ If your server uses the AFK feature, write `nizal afk` and a reason, for example
 | `sudo help` | List of terminal-style commands |
 | `sudo whoami`, `sudo whois @user` | Account information |
 | `sudo pwd`, `sudo neofetch` | Channel, server and bot information |
-| `sudo snipe` | Last deleted or edited message in the channel, if the server turned it on |
 
 ---
 
@@ -79,6 +78,7 @@ If your server uses the AFK feature, write `nizal afk` and a reason, for example
 | | `sudo antitimeout @user` | Timeout Members |
 | | `sudo cat timeout.txt` (list of timeouts) | Timeout Members |
 | | `sudo purge 20` (delete up to 100 messages) | Manage Messages |
+| | `sudo snipe` (last deleted or edited message here, if the server turned it on) | Manage Messages |
 
 You can only act on members whose highest role is below yours.
 
@@ -153,7 +153,7 @@ The bot works without Administrator. It needs: View Channels, Send Messages, Sen
 - **Links** that are not on a phishing list are looked up at VirusTotal. New ones are submitted, and other VirusTotal users can see them. Do not post private links, such as password resets, in any chat.
 - **Files** are first compared by fingerprint. Only files that VirusTotal has never seen are uploaded. Images, videos, audio and plain text files are never uploaded.
 - **Stored for 72 hours:** the site name and a fingerprint of posted links, with the message and user ID. This lets the bot remove links that turn out to be dangerous later. The full link is not stored.
-- **Kept in memory for up to an hour:** the last deleted or edited message per channel, if `sudo snipe` is on. If a delete log channel is set, deleted messages are also copied there.
+- **Kept in memory for up to an hour:** the text of the last deleted or edited message per channel, if `sudo snipe` is on. If a delete log channel is set, the text of deleted messages is also copied there. Pictures and files are never shown again, only their names.
 - **Stored until removed:** server settings, domain lists, AFK status, the timeout list and daily totals.
 
 ---
